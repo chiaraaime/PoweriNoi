@@ -5,9 +5,10 @@ import pandas as pd
 
 #from openpyxl import load_workbook #messo in funzioni
 from concurrent.futures import ThreadPoolExecutor
-import ipywidgets as widgets
-from IPython.display import display, clear_output
-
+#import ipywidgets as widgets
+#from IPython.display import display, clear_output
+import tkinter as tk
+from tkinter import messagebox
 #from tabulate import tabulate #messo in funzioni
 # import matplotlib.pyplot as plt
 # from datetime import datetime
@@ -191,11 +192,6 @@ Gioco vero e proprio
 # CONTENITORE UNICO PER L'OUTPUT DEL GIOCO 
 # ============================================================ 
 
-output_grafica = widgets.Output()   #?
-
-# Flag di interruzione partita a causa di superamento livello respirabile CO2
-#estinzione = False
-
 # ============================================================ 
 # INIZIALIZZAZIONE DATI GIOCATORI 
 # ============================================================ 
@@ -225,14 +221,22 @@ for nG in range(Num_Giocatori):
     READ_file = PATHFILE_giocatori[nG]
     funzioni.Inizializza_Statistiche(Dati_giocatori, nG, N_Turni, Statistiche_Iniziali_Giocatori)
 
-def avvia_primo_turno(b): 
-    with output_grafica: 
-        clear_output() 
-        #esegui_turno(turno) 
-        #mostra_pulsanti_fine_turno()
-
 MAX_TURNI = N_Turni
 turno = 1
+
+root = tk.Tk()
+root.title("Gestione partita - Poweri Noi")
+root.geometry("850x400")
+    
+def avvia_primo_turno(): 
+    for widget in root.winfo_children():
+        widget.destroy()
+    label_turno = tk.Label(root, text=f"Turno {turno} avviato!", font=("Arial", 18, "bold"))
+    label_turno.pack(pady=50)
+    
+    #esegui_turno(turno) 
+    #mostra_pulsanti_fine_turno()
+
 
 
 
@@ -272,9 +276,7 @@ turno = 1
 # # =========================
 # # AVVIO DEL GIOCO
 # # =========================
-display(output_grafica)
 
-with output_grafica:
-    clear_output()
-    funzioni.Mostra_Tabella_Statistiche_Iniziali(output_grafica, avvia_primo_turno, Nazioni_Corrispondenti, Statistiche_Iniziali_Giocatori)
+funzioni.Mostra_Tabella_Statistiche_Iniziali(root, avvia_primo_turno, Nazioni_Corrispondenti, Statistiche_Iniziali_Giocatori)
 
+root.mainloop()
